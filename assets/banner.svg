@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Identity Graph Breakpoint Simulator">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset=".55" stop-color="#0b1f3a"/><stop offset="1" stop-color="#102a4c"/></linearGradient><linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+<rect width="1200" height="360" fill="url(#g)"/><circle cx="1030" cy="70" r="190" fill="#34d399" opacity=".10"/><circle cx="1120" cy="300" r="150" fill="#38bdf8" opacity=".10"/>
+<g stroke="#34d399" stroke-opacity=".45" stroke-width="2"><path d="M850 250 L940 160 L1030 225 L1110 120"/><path d="M850 250 L1030 225"/></g><g fill="#e0f2fe"><circle cx="850" cy="250" r="9"/><circle cx="940" cy="160" r="9"/><circle cx="1030" cy="225" r="9"/><circle cx="1110" cy="120" r="9"/></g>
+<rect x="72" y="52" width="170" height="30" rx="15" fill="url(#a)"/><text x="157" y="73" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="#07111f">SYNTHETIC · EXPERT</text>
+<text x="72" y="142" font-family="Inter,Arial,sans-serif" font-size="52" font-weight="800" fill="#f8fafc"><tspan x="72" dy="0">Identity Graph Breakpoint</tspan><tspan x="72" dy="58">Simulator</tspan></text>
+<text x="72" y="292" font-family="Inter,Arial,sans-serif" font-size="22" fill="#bfdbfe">ECID · CRM ID · email hash · phone · merge policy · consent scope</text>
+<text x="72" y="326" font-family="Inter,Arial,sans-serif" font-size="17" fill="#93c5fd">Prathist Gowda Ashwath Narayana · AJO / CJA / AEP</text></svg>

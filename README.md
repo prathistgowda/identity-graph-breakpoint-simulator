@@ -1,11 +1,31 @@
+![Identity Graph Breakpoint Simulator](assets/banner.svg)
+
 # Identity Graph Breakpoint Simulator
+
+[![CI](https://github.com/prathistgowda/identity-graph-breakpoint-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/prathistgowda/identity-graph-breakpoint-simulator/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/identity-graph-breakpoint-simulator/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+[![JavaScript](https://img.shields.io/badge/JavaScript-No%20dependencies-f7df1e?style=flat-square&logo=javascript&logoColor=111827)](package.json)
+[![Synthetic](https://img.shields.io/badge/Data-Synthetic%20only-a78bfa?style=flat-square)](#limitations--boundaries)
+
+| Live demo | Repository | Tests | Docs |
+|---|---|---|---|
+| [Open simulator](https://prathistgowda.github.io/identity-graph-breakpoint-simulator/) | [GitHub](https://github.com/prathistgowda/identity-graph-breakpoint-simulator) | 10 tests · `npm test` | [Architecture](docs/architecture.md) · [Scenarios](docs/scenarios.md) · [Learning notes](docs/learning-notes.md) |
+
+## What it proves
+
+- Identity contract quality across ECID, CRM ID, email hash, phone, and loyalty ID
+- Graph linking versus merge-policy attribute arbitration
+- Shared-device and recycled-phone wrong-merge risk
+- Consent scope across profile fragments
+- AJO duplicate qualification, cap multiplication, suppression misses, and CJA person inflation
+
+> Synthetic educational model only. No Adobe org, client code, customer data, fake metrics, or claimed production execution.
 
 > One customer, three profiles. Two people, one profile. Consent on the wrong fragment. Identity breaks quietly — then AJO, frequency caps, and CJA each tell a different story.
 
 An interactive, synthetic simulator for Adobe Experience Platform (AEP) identity-resolution failure modes. A synthetic customer, Maya, moves across web, mobile email click, family tablet, loyalty, phone, and call center while you change identity contracts, graph linking rules, namespace priority, merge policy, consent scope, AJO audience identity, cap scope, and CJA person key.
 
-**Live demo:** https://prathistgowda.github.io/identity-graph-breakpoint-simulator/  
-**Companion project:** [AJO Journey Failure Simulator](https://prathistgowda.github.io/ajo-journey-failure-simulator/)
 
 ## The distinction this project teaches
 
@@ -74,11 +94,17 @@ This is an educational synthetic model. It does **not** connect to Adobe Experie
 
 ## Roadmap
 
-- [ ] XDM Ingestion Contract Validator
+- [x] XDM Ingestion Contract Validator
 - [ ] Consent Propagation & Suppression Proof Engine
 - [ ] CJA Fallout Reconciliation
 - [ ] SFMC-to-AJO Migration Analyzer
 - [ ] Import/export scenario packs
+
+## Companion projects
+
+- [AJO Journey Failure Simulator](https://github.com/prathistgowda/ajo-journey-failure-simulator) · [Live demo](https://prathistgowda.github.io/ajo-journey-failure-simulator/)
+- [XDM Ingestion Contract Validator](https://github.com/prathistgowda/xdm-ingestion-contract-validator) · [Live demo](https://prathistgowda.github.io/xdm-ingestion-contract-validator/)
+- [Portfolio](https://github.com/prathistgowda/prathistgowda.github.io) · [Live site](https://prathistgowda.github.io/)
 
 ## Author
 
