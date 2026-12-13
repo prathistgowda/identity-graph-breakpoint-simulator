@@ -13,6 +13,8 @@
 |---|---|---|---|
 | [Open simulator](https://prathistgowda.github.io/identity-graph-breakpoint-simulator/) | [GitHub](https://github.com/prathistgowda/identity-graph-breakpoint-simulator) | 10 tests · `npm test` | [Architecture](docs/architecture.md) · [Scenarios](docs/scenarios.md) · [Learning notes](docs/learning-notes.md) |
 
+![Identity Graph Breakpoint Simulator social preview](assets/social-preview.jpg)
+
 ## What it proves
 
 - Identity contract quality across ECID, CRM ID, email hash, phone, and loyalty ID
