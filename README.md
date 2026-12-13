@@ -111,6 +111,7 @@ This is an educational synthetic model. It does **not** connect to Adobe Experie
 
 - [AJO Journey Failure Simulator](https://github.com/prathistgowda/ajo-journey-failure-simulator) · [Live demo](https://prathistgowda.github.io/ajo-journey-failure-simulator/)
 - [XDM Ingestion Contract Validator](https://github.com/prathistgowda/xdm-ingestion-contract-validator) · [Live demo](https://prathistgowda.github.io/xdm-ingestion-contract-validator/)
+- [Consent Propagation & Suppression Proof Engine](https://github.com/prathistgowda/consent-propagation-suppression-proof-engine) · [Live demo](https://prathistgowda.github.io/consent-propagation-suppression-proof-engine/)
 - [Portfolio](https://github.com/prathistgowda/prathistgowda.github.io) · [Live site](https://prathistgowda.github.io/)
 - [Project board](https://github.com/users/prathistgowda/projects/1) — flagship status + roadmap
 
