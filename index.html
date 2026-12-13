@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Identity Graph Breakpoint Simulator</title>
+  <meta name="description" content="Interactive synthetic simulator for Adobe Experience Platform identity graph breakpoints: split profiles, wrong merges, consent scope, merge policy, AJO qualification, caps, and CJA person-count distortion." />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Adobe Experience Platform · Identity resolution</p>
+      <h1>Identity Graph Breakpoint Simulator</h1>
+      <p class="lede">One customer, three profiles. Two people, one profile. Consent on the wrong fragment. See exactly where identity breaks — and what AJO sends, caps allow, and CJA counts because of it.</p>
+      <p class="note">Synthetic educational model. No Adobe org, customer data, or client code is used. Graph linking ≠ merge policy: linking decides who is connected; merge policy decides which attributes win.</p>
+      <p class="note"><a href="https://github.com/prathistgowda/identity-graph-breakpoint-simulator">GitHub repository</a> · <a href="README.md">README</a> · Companion: <a href="https://prathistgowda.github.io/ajo-journey-failure-simulator/">AJO Journey Failure Simulator</a></p>
+    </div>
+    <aside class="score-card" aria-live="polite">
+      <span>Identity readiness</span>
+      <strong id="score">–</strong>
+      <div class="score-bar"><i id="scoreBar"></i></div>
+      <p id="verdict">Loading…</p>
+    </aside>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel-head"><h2>Scenarios</h2><p id="presetDescription"></p></div>
+      <div id="presetButtons" class="preset-grid"></div>
+    </section>
+
+    <div class="layout">
+      <section class="panel controls">
+        <h2>Identity design controls</h2>
+        <form id="controls">
+          <fieldset>
+            <legend>Identity signals</legend>
+            <label><input type="checkbox" name="anonymousBrowsing" /> Anonymous browsing (ECID only)</label>
+            <label><input type="checkbox" name="loginLinksEcid" /> Login links ECID → CRM ID</label>
+            <label><input type="checkbox" name="sharedDevice" /> Shared family tablet</label>
+            <label><input type="checkbox" name="sharedDeviceGuard" /> Shared-device guard (synthetic: separate/reset device identity)</label>
+            <label class="select-label">Email click identity
+              <select name="emailClickIdentity"><option value="crm">CRM ID</option><option value="email-hash">Email hash</option><option value="none">None</option></select></label>
+            <label><input type="checkbox" name="emailHashMatches" /> Email hash matches CRM hash</label>
+            <label><input type="checkbox" name="emailHashNormalization" /> Canonical email normalization before hashing</label>
+            <label><input type="checkbox" name="phoneRecycled" /> Phone number recycled to new owner</label>
+            <label><input type="checkbox" name="phoneVerified" /> Phone ownership verified/current</label>
+            <label><input type="checkbox" name="loyaltyLinked" /> Loyalty ID linked to CRM ID</label>
+            <label><input type="checkbox" name="callCenterPhoneUpdate" /> Call-center phone update</label>
+          </fieldset>
+          <fieldset>
+            <legend>Consent identity scope</legend>
+            <label class="select-label">Consent scope
+              <select name="consentScope"><option value="profile">Profile</option><option value="idSpecific">idSpecific (specific identity)</option></select></label>
+            <label><input type="checkbox" name="consentOnWrongFragment" /> Opt-out recorded on wrong fragment</label>
+            <label><input type="checkbox" name="consentGateChecksAllFragments" /> Pre-send gate checks all fragments</label>
+            <label><input type="checkbox" name="suppressionIdentityChecked" /> Suppression checked for activated identity</label>
+          </fieldset>
+          <fieldset>
+            <legend>Graph + merge design</legend>
+            <label class="select-label">Namespace priority
+              <select name="namespacePriority"><option value="crm-first">CRM first</option><option value="email-first">Email hash first</option><option value="ecid-first">ECID first</option></select></label>
+            <label class="select-label">Graph linking rule
+              <select name="linkingRule"><option value="deterministic-known">Deterministic known identity</option><option value="device-only">Device-only</option><option value="aggressive-shared">Aggressive shared identifiers</option></select></label>
+            <label class="select-label">Merge policy
+              <select name="mergePolicy"><option value="timestamp">Timestamp wins</option><option value="dataset-priority">Dataset priority</option></select></label>
+            <label><input type="checkbox" name="staleFragment" /> Stale fragment in cluster</label>
+            <label><input type="checkbox" name="staleSourceWins" /> Stale dataset has winning priority</label>
+          </fieldset>
+          <fieldset>
+            <legend>AJO + CJA downstream</legend>
+            <label class="select-label">AJO audience identity
+              <select name="ajoAudienceIdentity"><option value="crm">CRM ID</option><option value="ecid">ECID</option><option value="any-fragment">Any fragment</option></select></label>
+            <label class="select-label">CJA person key
+              <select name="cjaPersonKey"><option value="crm">CRM ID</option><option value="ecid">ECID</option><option value="profile-fragment">Profile fragment</option></select></label>
+            <label class="select-label">Frequency cap scope
+              <select name="capScope"><option value="person">Resolved person</option><option value="profile">Per profile fragment</option></select></label>
+            <label class="number-label">Cap limit <input type="number" name="capLimit" min="1" max="20" step="1" /></label>
+          </fieldset>
+          <div class="actions">
+            <button type="button" id="copyReport">Copy evidence report</button>
+            <button type="button" id="downloadJson" class="secondary">Download JSON</button>
+          </div>
+          <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div class="results">
+        <section class="panel">
+          <div class="panel-head"><h2>Identity graph</h2><p>Nodes are identity values. Solid = linked, dashed = missing/blocked, red = wrong bridge.</p></div>
+          <div id="graph" class="graph-wrap"></div>
+          <div id="edgeLegend" class="edge-list"></div>
+        </section>
+        <section class="panel">
+          <h2>Customer impact</h2>
+          <div id="metrics" class="metrics"></div>
+        </section>
+        <section class="panel">
+          <h2>Profile fragments: before → after linking</h2>
+          <div class="fragments">
+            <div><h3>Before (identity fragments)</h3><div id="fragmentsBefore"></div></div>
+            <div><h3>After (profile clusters)</h3><div id="fragmentsAfter"></div></div>
+          </div>
+        </section>
+        <section class="panel"><h2>Findings + fixes</h2><div id="findings"></div></section>
+        <section class="panel"><h2>Timeline</h2><ol id="timeline" class="timeline"></ol></section>
+        <section class="panel">
+          <h2>Evidence table</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Method</th><th>Proves</th><th>Misses</th><th>Status</th></tr></thead>
+            <tbody id="evidence"></tbody>
+          </table></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>Built by Prathist Gowda Ashwath Narayana · AJO/CJA/AEP Developer · Adobe Certified Expert — AJO &amp; CJA. Synthetic examples only.</footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
