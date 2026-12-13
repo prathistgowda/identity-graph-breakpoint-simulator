@@ -15,6 +15,10 @@
 
 ![Identity Graph Breakpoint Simulator social preview](assets/social-preview.jpg)
 
+## Demo
+
+![Identity Graph Breakpoint Simulator animated demo: problem, engine checks, verdict and evidence](assets/demo.gif)
+
 ## What it proves
 
 - Identity contract quality across ECID, CRM ID, email hash, phone, and loyalty ID
