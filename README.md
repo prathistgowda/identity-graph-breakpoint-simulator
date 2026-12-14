@@ -2,7 +2,7 @@
 
 # Identity Graph Breakpoint Simulator
 
-**Production context:** Credit One Bank · Aug 2024. Synthetic educational model only — no client data, client code, or official endorsement.
+**Production context:** Credit One Bank project · Started Aug 2024. Expert patterns from project work that helped the organization; synthetic system, no client data/official endorsement.
 
 [![CI](https://github.com/prathistgowda/identity-graph-breakpoint-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/prathistgowda/identity-graph-breakpoint-simulator/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/identity-graph-breakpoint-simulator/)
