@@ -2,7 +2,7 @@
 
 # Identity Graph Breakpoint Simulator
 
-**Project context:** Bank project · Started Aug 2024. Patterns from that project work, rebuilt here as a synthetic system — the simulator itself was not used in the project; no client data/official endorsement.
+**Project context:** Financial-services journey work · Aug 2024–Nov 2026. Patterns from that project work, rebuilt here as a synthetic system — the simulator itself was not used in the project; no client data/official endorsement.
 
 [![CI](https://github.com/prathistgowda/identity-graph-breakpoint-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/prathistgowda/identity-graph-breakpoint-simulator/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/identity-graph-breakpoint-simulator/)
@@ -125,3 +125,13 @@ This is an educational synthetic model. It does **not** connect to Adobe Experie
 ## License
 
 MIT. Synthetic examples only; no client code or customer data.
+
+
+## Expert decision brief
+
+- **Decision:** Merge, split, or hold — graph linking is not merge policy.
+- **Failure seam:** A shared device or recycled phone bridges two people, while consent sits on a fragment the journey never sees.
+- **Proof to demand:** Namespace priority and linking rules stated explicitly; merge-policy winner traced per attribute; consent fragment reconciled to journey identity; CJA person count explained fragments → clusters.
+- **Hold / rollback trigger:** Any wrong-merge bridge or consent on an unlinked fragment. Hold activation until the bridge identity is quarantined.
+
+Synthetic, deterministic proof only — verify product behaviour against current Adobe Experience League documentation and sandbox evidence before applying to a live org.
