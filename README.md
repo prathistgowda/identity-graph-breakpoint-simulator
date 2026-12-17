@@ -135,3 +135,9 @@ MIT. Synthetic examples only; no client code or customer data.
 - **Hold / rollback trigger:** Any wrong-merge bridge or consent on an unlinked fragment. Hold activation until the bridge identity is quarantined.
 
 Synthetic, deterministic proof only — verify product behaviour against current Adobe Experience League documentation and sandbox evidence before applying to a live org.
+
+## Resume skill mapping
+
+XDM schemas, identity namespaces, ECID/EID resolution, merge policies, and Real-Time Customer Profile stitching — the resume's anonymous-to-known targeting work, modelled synthetically.
+
+No client name or client data is published here; examples are synthetic and labelled.
