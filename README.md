@@ -85,17 +85,6 @@ docs/               Architecture, scenario design, learning/interview notes
 
 See [docs/architecture.md](docs/architecture.md), [docs/scenarios.md](docs/scenarios.md), and [docs/learning-notes.md](docs/learning-notes.md).
 
-## Interview talking points
-
-- ECID is a device/browser identity, not a person; known namespaces (CRM, loyalty) should anchor person-level activation.
-- Anonymous-to-known only works if the authenticated event actually carries/links the device identity.
-- Email hashing is not identity resolution unless normalization is canonical across every source.
-- Shared devices and recycled phone numbers are non-person keys; aggressive linking trades match rate for wrong merges.
-- Namespace priority and linking rules are activation decisions, not cosmetic settings.
-- Merge policy arbitrates attributes inside a cluster; it cannot fix split/wrong clusters.
-- Consent scope matters: profile-level vs `idSpecific` checks can produce suppression misses across fragments.
-- Frequency caps and CJA person counts inherit identity quality: fragments multiply caps and inflate persons; wrong merges deflate persons and share caps.
-- Evidence means graph inspection + merge-policy check + AJO qualification test + suppression proof + CJA reconciliation + failure injection — no single view proves identity.
 
 ## Limitations / boundaries
 
@@ -136,7 +125,7 @@ MIT. Synthetic examples only; no client code or customer data.
 
 Synthetic, deterministic proof only — verify product behaviour against current Adobe Experience League documentation and sandbox evidence before applying to a live org.
 
-## Resume skill mapping
+## Experience mapping
 
 XDM schemas, identity namespaces, ECID/EID resolution, merge policies, and Real-Time Customer Profile stitching — the resume's anonymous-to-known targeting work, modelled synthetically.
 
